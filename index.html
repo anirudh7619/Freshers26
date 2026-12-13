@@ -87,6 +87,19 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
 @keyframes unfold{from{opacity:0;transform:translateY(20px) scale(.96);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0 0 0 0)}}
 @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.photo-side{min-height:360px}.poster-photo{width:62%;max-width:250px}.intro-side{padding:34px 22px}.details{grid-template-columns:1fr}.detail{padding:22px}.section{padding:55px 0}.name-form{display:grid}.name-form input,.name-form button{width:100%}}
 
+
+.metamorphosis{position:fixed;z-index:2;right:12px;top:50%;transform:translateY(-50%);width:76px;height:min(68vh,520px);pointer-events:none;opacity:.82}
+.metamorphosis svg{width:100%;height:100%;overflow:visible}
+.metamorphosis .growth-line{fill:none;stroke:#a28b5d;stroke-width:1.3;stroke-dasharray:4 7;opacity:.55}
+.metamorphosis .stage{fill:none;stroke:#71815a;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transition:opacity .45s,transform .45s}
+.metamorphosis .stage-butterfly{opacity:.18;transform:translate(50px,430px) scale(.72);transform-origin:50px 430px}
+.metamorphosis .stage-crack{opacity:.45}
+.metamorphosis .stage-cocoon{opacity:1}
+.metamorphosis .sparkle-mark{fill:none;stroke:#b28b52;stroke-width:1.3;stroke-linecap:round}
+.metamorphosis.complete .stage-cocoon{opacity:.18}
+.metamorphosis.complete .stage-crack{opacity:.2}
+.metamorphosis.complete .stage-butterfly{opacity:1;transform:translate(50px,430px) scale(1.12)}
+
 /* Mobile-first refinements for phones and small tablets */
 @media (max-width: 760px) {
   html, body { width: 100%; overflow-x: clip; }
@@ -126,12 +139,14 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
   .welcome-strip h2 { font-size: clamp(25px, 7vw, 34px); }
   .footer { padding: 32px 15px 85px; font-size: 9px; }
   .music { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); min-height: 44px; padding: 12px 14px; font-size: 9px; border-radius: 3px; }
+  .metamorphosis{right:0;top:auto;bottom:86px;transform:none;width:42px;height:245px;opacity:.65}
   .bug { opacity: .65; }
   .bug:nth-child(n+13) { display: none; }
   .spark { font-size: 15px; }
 }
 @media (max-width: 390px) {
   .wrap { width: calc(100% - 18px); }
+  .metamorphosis{width:31px;height:190px;right:0;bottom:78px;opacity:.48}
   .photo-side { min-height: 220px; }
   .poster-photo { width: 57%; }
   .intro-side { padding: 24px 15px 25px; }
@@ -159,6 +174,30 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
 </head>
 <body>
 <div class="bugs" aria-hidden="true" id="bugs"></div>
+
+<aside class="metamorphosis" aria-label="Illustration of a cocoon transforming into a butterfly">
+ <svg viewBox="0 0 100 520" role="img" aria-hidden="true">
+  <path class="growth-line" d="M50 28 C18 105 82 150 50 220 S18 335 50 490"/>
+  <g class="stage stage-cocoon" transform="translate(50 75)">
+   <path d="M0 -31 C-25 -18 -24 17 0 30 C24 17 25 -18 0 -31Z"/>
+   <path d="M-13 -19 Q0 -5 -12 8 M13 -19 Q0 -5 12 8 M-15 19 Q0 10 15 19"/>
+   <path d="M0 -31 Q-8 -45 0 -52 Q8 -45 0 -31"/>
+  </g>
+  <g class="stage stage-crack" transform="translate(50 255)">
+   <path d="M-3 -33 C-25 -17 -22 16 -3 28 L4 10 -4 0 7 -12 -3 -33Z"/>
+   <path d="M5 -30 L-1 -12 10 -2 2 13 8 29"/>
+   <path d="M-18 -18 Q-35 -32 -39 -18 M18 -18 Q35 -32 39 -18"/>
+   <path d="M-4 -34 Q0 -45 5 -34"/>
+  </g>
+  <g class="stage stage-butterfly" transform="translate(50 430)">
+   <path d="M0 0 C-28 -48 -55 -39 -42 -7 C-34 12 -16 10 -2 4 C-19 32 -6 47 0 20 C6 47 19 32 2 4 C16 10 34 12 42 -7 C55 -39 28 -48 0 0Z"/>
+   <path d="M0 -4 L0 25 M-2 -2 Q-14 -27 -27 -28 M2 -2 Q14 -27 27 -28"/>
+   <path d="M-2 -4 Q-16 -30 -22 -36 M2 -4 Q16 -30 22 -36"/>
+  </g>
+  <g class="sparkle-mark"><path d="M18 170v18m-9-9h18M79 350v16m-8-8h16"/></g>
+ </svg>
+</aside>
+
 <header class="topline"><span>✿ &nbsp; Entomological Society of Pantnagar &nbsp; ✿</span></header>
 
 <main>
@@ -220,6 +259,7 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
 </main>
 <footer class="footer"><div class="flourish">❦</div><b>ENTOMOLOGICAL SOCIETY OF PANTNAGAR</b><br>ECLOSION · A BEGINNING OF LIFE</footer>
 
+<audio id="backgroundTrack" src="Music.mp3" preload="auto" loop></audio>
 <button class="music" id="musicToggle" type="button" aria-pressed="false"><em>♫</em> Play celebration music</button>
 
 <script>
@@ -241,6 +281,19 @@ const observer=new IntersectionObserver(entries=>{
  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});
 },{threshold:.13});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const metamorphosis=document.querySelector('.metamorphosis');
+function updateMetamorphosis(){
+ const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+ const progress=maxScroll>0?window.scrollY/maxScroll:0;
+ metamorphosis.classList.toggle('complete',progress>.72);
+ const line=metamorphosis.querySelector('.growth-line');
+ const length=line.getTotalLength();
+ line.style.strokeDasharray=length;
+ line.style.strokeDashoffset=length*(1-progress);
+}
+window.addEventListener('scroll',updateMetamorphosis,{passive:true});
+window.addEventListener('resize',updateMetamorphosis);
+updateMetamorphosis();
 
 // Click sparkle and smooth in-page navigation.
 function sparkles(x,y){
@@ -307,72 +360,27 @@ window.addEventListener('pointerleave',()=>{
  document.querySelectorAll('.bug svg').forEach(svg=>svg.style.transform='translate(0,0) rotate(0deg)');
 });
 
-// Energetic original browser-generated instrumental: bright melody, pulsing bass and light percussion.
-let ctx=null,loop=null,playing=false,step=0;
-const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99,
-              659.25,783.99,987.77,880,698.46,783.99,1046.5,880];
-const chords=[
- [261.63,329.63,392.00],[293.66,369.99,440.00],
- [220.00,277.18,329.63],[246.94,311.13,369.99]
-];
-function tone(freq,time,duration,volume,type='triangle',attack=.012){
- const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
- osc.type=type;osc.frequency.setValueAtTime(freq,time);
- filter.type='lowpass';filter.frequency.value=type==='sawtooth'?1250:2400;
- gain.gain.setValueAtTime(.0001,time);
- gain.gain.exponentialRampToValueAtTime(volume,time+attack);
- gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
- osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
- osc.start(time);osc.stop(time+duration+.025);
-}
-function kick(time){
- const osc=ctx.createOscillator(),gain=ctx.createGain();
- osc.type='sine';osc.frequency.setValueAtTime(115,time);
- osc.frequency.exponentialRampToValueAtTime(48,time+.13);
- gain.gain.setValueAtTime(.18,time);gain.gain.exponentialRampToValueAtTime(.0001,time+.16);
- osc.connect(gain);gain.connect(ctx.destination);osc.start(time);osc.stop(time+.17);
-}
-function tick(time,volume=.025){
- const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.045),ctx.sampleRate);
- const data=buffer.getChannelData(0);
- for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
- const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
- noise.buffer=buffer;filter.type='highpass';filter.frequency.value=6500;
- gain.gain.setValueAtTime(volume,time);gain.gain.exponentialRampToValueAtTime(.0001,time+.045);
- noise.connect(filter);filter.connect(gain);gain.connect(ctx.destination);noise.start(time);
-}
-function playStep(){
- if(!playing)return;
- const t=ctx.currentTime, i=step%16, bar=Math.floor(step/16)%4;
- // Bright, bouncy lead melody and a warm bass note.
- tone(melody[i],t,.22,.045,'triangle');
- if(i%2===0)tone(chords[bar][0]/2,t,.25,.055,'sawtooth');
- // Chord accents on the start of each four-beat phrase.
- if(i%4===0){
-  chords[bar].forEach((f,j)=>tone(f,t,.34,j===0?.025:.014,'sine',.02));
-  kick(t);
- }
- // Light off-beat percussion creates a lively, celebratory pulse.
- if(i%2===1)tick(t,.018);
- if(i%4===2)tone(melody[(i+4)%16]*2,t,.09,.009,'sine');
- step++;
-}
+// Play the user's supplied music track.
+const backgroundTrack = document.getElementById('backgroundTrack');
+let playing=false;
 async function startMusic(){
- const AudioContext=window.AudioContext||window.webkitAudioContext;
- if(!AudioContext)return false;
  try{
-  ctx=ctx||new AudioContext();
-  if(ctx.state==='suspended')await ctx.resume();
-  if(playing)return true;
-  playing=true;playStep();loop=setInterval(playStep,210);
-  document.getElementById('musicToggle').innerHTML='<em>♫</em> Pause celebration music';
+  await backgroundTrack.play();
+  playing=true;
+  document.getElementById('musicToggle').innerHTML='<em>♫</em> Pause music';
   document.getElementById('musicToggle').setAttribute('aria-pressed','true');
   return true;
- }catch(error){return false;}
+ }catch(error){
+  playing=false;
+  document.getElementById('musicToggle').innerHTML='<em>♫</em> Play music';
+  document.getElementById('musicToggle').setAttribute('aria-pressed','false');
+  return false;
+ }
 }
 function stopMusic(){
- playing=false;if(loop)clearInterval(loop);loop=null;
- document.getElementById('musicToggle').innerHTML='<em>♫</em> Play celebration music';
+ backgroundTrack.pause();
+ playing=false;
+ document.getElementById('musicToggle').innerHTML='<em>♫</em> Play music';
  document.getElementById('musicToggle').setAttribute('aria-pressed','false');
 }
 document.getElementById('musicToggle').addEventListener('click',()=>playing?stopMusic():startMusic());
