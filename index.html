@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e9e5d5">
-<title>Freshers 2026 | Entomological Society of Pantnagar</title>
+<title>ECLOSION – A Beginning of Life | Entomological Society of Pantnagar</title>
 <style>
 :root{
  --paper:#f3f0e5;--paper2:#e9e6d8;--ink:#29392c;--green:#667a4e;--green2:#87966d;
@@ -35,6 +35,9 @@ button{cursor:pointer}
 .kicker{font:10px Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--green);text-align:center}
 h1{font-size:clamp(43px,7vw,76px);font-weight:normal;line-height:.95;text-align:center;margin:18px 0 12px;color:#354b36}
 h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(--rust);margin-bottom:17px}
+.title-sub{display:block;font-size:clamp(11px,1.7vw,16px);font-weight:normal;letter-spacing:.24em;line-height:1.8;color:#9a7846;margin-top:13px}
+.event-tagline{font-style:italic!important;color:#9a7846!important;font-size:19px;margin:0 0 4px!important}
+.event-small{font:10px Arial,sans-serif!important;letter-spacing:.22em;color:#78845f!important;margin-top:0!important}
 .flourish{text-align:center;color:var(--gold);font-size:27px;letter-spacing:.2em;margin:8px 0 17px}
 .lede{text-align:center;max-width:470px;margin:0 auto 25px;color:#68705c;line-height:1.8;font-size:15px}
 .name-form{display:flex;gap:9px;max-width:470px;width:100%;margin:0 auto;flex-wrap:wrap}
@@ -83,6 +86,74 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
 @keyframes sparkle{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5)}}
 @keyframes unfold{from{opacity:0;transform:translateY(20px) scale(.96);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0 0 0 0)}}
 @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.photo-side{min-height:360px}.poster-photo{width:62%;max-width:250px}.intro-side{padding:34px 22px}.details{grid-template-columns:1fr}.detail{padding:22px}.section{padding:55px 0}.name-form{display:grid}.name-form input,.name-form button{width:100%}}
+
+/* Mobile-first refinements for phones and small tablets */
+@media (max-width: 760px) {
+  html, body { width: 100%; overflow-x: clip; }
+  .wrap { width: min(100% - 24px, 560px); }
+  .topline { padding: 13px 0 8px; }
+  .topline span { max-width: calc(100% - 24px); padding: 8px 10px; font-size: 9px; letter-spacing: .14em; }
+  .hero { padding: 12px 0 42px; }
+  .hero-grid { display: flex; flex-direction: column; min-height: 0; }
+  .photo-side { min-height: 255px; padding: 20px 12px; }
+  .poster-photo { width: min(58%, 205px); aspect-ratio: 3 / 3.5; border-width: 7px; }
+  .photo-label { bottom: 8px; left: 7%; font-size: 12px; padding: 7px 10px; }
+  .intro-side { padding: 28px 20px 30px; }
+  h1 { font-size: clamp(43px, 13vw, 62px); margin: 13px 0 8px; line-height: .98; }
+  h1 small { font-size: 9px; letter-spacing: .16em; line-height: 1.6; margin-bottom: 13px; }
+  .title-sub { font-size: 11px; letter-spacing: .15em; }
+  .lede { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+  .name-form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .name-form input { width: 100%; min-width: 0; min-height: 49px; padding: 14px; font-size: 16px; border-radius: 3px; }
+  .name-form .btn, .btn { width: 100%; min-height: 48px; padding: 14px 16px; border-radius: 3px; }
+  .hint { line-height: 1.6; padding: 0 8px; }
+  .invitation { margin-top: 21px; padding: 22px 15px; }
+  .invitation .dear { font-size: clamp(22px, 7vw, 27px); overflow-wrap: anywhere; }
+  .invitation h2 { font-size: clamp(25px, 8vw, 34px); }
+  .invitation p { font-size: 14px; }
+  .welcome { font-size: 19px; }
+  .section { padding: 48px 0; }
+  .section-head { margin-bottom: 24px; }
+  .section-head h2 { font-size: clamp(30px, 9vw, 40px); }
+  .section-head p { font-size: 14px; padding: 0 8px; }
+  .details { grid-template-columns: 1fr; gap: 11px; }
+  .detail { min-height: 0; padding: 20px 16px; }
+  .detail strong { font-size: 16px; }
+  .dress-card { padding: 32px 18px; }
+  .dress-card strong { font-size: 27px; }
+  .welcome-strip { padding: 26px 12px; }
+  .welcome-strip .inner { padding: 25px 15px; }
+  .welcome-strip h2 { font-size: clamp(25px, 7vw, 34px); }
+  .footer { padding: 32px 15px 85px; font-size: 9px; }
+  .music { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); min-height: 44px; padding: 12px 14px; font-size: 9px; border-radius: 3px; }
+  .bug { opacity: .65; }
+  .bug:nth-child(n+13) { display: none; }
+  .spark { font-size: 15px; }
+}
+@media (max-width: 390px) {
+  .wrap { width: calc(100% - 18px); }
+  .photo-side { min-height: 220px; }
+  .poster-photo { width: 57%; }
+  .intro-side { padding: 24px 15px 25px; }
+  h1 { font-size: 42px; }
+  h1 small { font-size: 8px; letter-spacing: .12em; }
+  .title-sub { font-size: 10px; }
+  .flourish { font-size: 22px; }
+  .topline span { font-size: 8px; letter-spacing: .1em; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .detail:hover, .btn:hover { transform: none; box-shadow: none; }
+  .detail:active { transform: scale(.985); }
+  .btn:active { transform: scale(.98); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero { padding-top: 8px; }
+  .hero-grid { grid-template-columns: .8fr 1.2fr; }
+  .photo-side { min-height: 280px; }
+  .poster-photo { width: min(52%, 190px); }
+  .intro-side { padding: 20px; }
+}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -113,18 +184,18 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
   </div>
   <div class="intro-side">
    <div class="kicker">An invitation to a new beginning</div>
-   <h1><small>✦ THE ANNUAL WELCOME ✦</small>FRESHERS<br>2026</h1>
+   <h1><small>✦ FRESHERS 2026 · THE GRAND EMERGENCE ✦</small>ECLOSION<br><span class="title-sub">A BEGINNING OF LIFE</span></h1>
    <div class="flourish">❧ ❦ ❧</div>
-   <p class="lede">New faces, new stories, and a family waiting to welcome you. Enter your name to reveal a little invitation made just for you.</p>
+   <p class="lede">Every new beginning starts with a moment of emergence. Like a butterfly unfolding its wings, step into a new chapter, new friendships and a family waiting to welcome you.</p>
    <form class="name-form" id="nameForm"><input id="guestName" type="text" maxlength="60" placeholder="Enter your full name" autocomplete="name" required aria-label="Your name"><button class="btn" type="submit">Unveil my invitation ↗</button></form>
    <div class="hint">A little welcome, addressed just to you.</div>
    <div class="invitation" id="invitation" aria-live="polite">
     <div class="flourish">✧ ✿ ✧</div><div class="kicker">A personal invitation for</div>
     <div class="dear" id="displayName">Dear Guest,</div>
-    <p>You are cordially invited to</p><h2>FRESHERS PARTY 2026</h2>
+    <p>You are cordially invited to</p><h2>ECLOSION</h2><p class="event-tagline">A Beginning of Life</p><p class="event-small">FRESHERS 2026</p>
     <p>hosted by the <b>Entomological Society of Pantnagar</b></p>
-    <div class="welcome">We welcome you to our family.</div>
-    <p>Come, be a part of something wonderful. We can't wait to meet you!</p>
+    <div class="welcome">Your new chapter begins here.</div>
+    <p>May this be the beginning of your own beautiful transformation. We can't wait to welcome you!</p>
     <button class="btn" type="button" data-scroll="#event-details">Explore event details ↓</button>
    </div>
   </div>
@@ -145,11 +216,11 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
  <div class="dress-card reveal"><div class="flourish">❧</div><strong>Ethnic</strong><p>Celebrate the occasion in your favourite ethnic attire.</p></div>
 </section>
 
-<section class="welcome-strip reveal"><div class="inner"><div class="kicker">A family of curious minds</div><h2>We welcome you to our family.</h2><p>Where curiosity takes wing and friendships take root.</p><div class="flourish">✿ ❦ ✿</div></div></section>
+<section class="welcome-strip reveal"><div class="inner"><div class="kicker">From a quiet beginning to a beautiful emergence</div><h2>Your new chapter begins here.</h2><p>Every ending makes room for a new beginning. Let your wings unfold.</p><div class="flourish">✿ ❦ ✿</div></div></section>
 </main>
-<footer class="footer"><div class="flourish">❦</div><b>ENTOMOLOGICAL SOCIETY OF PANTNAGAR</b><br>FRESHERS 2026 · A NEW CHAPTER BEGINS</footer>
+<footer class="footer"><div class="flourish">❦</div><b>ENTOMOLOGICAL SOCIETY OF PANTNAGAR</b><br>ECLOSION · A BEGINNING OF LIFE</footer>
 
-<button class="music" id="musicToggle" type="button" aria-pressed="false"><em>♫</em> Play music</button>
+<button class="music" id="musicToggle" type="button" aria-pressed="false"><em>♫</em> Play celebration music</button>
 
 <script>
 function titleCaseName(value){
@@ -197,7 +268,8 @@ const svgArts=[
 ];
 const colors=['#8a956a','#b18b56','#71865d','#a77a58','#687b68'];
 const bugHost=document.getElementById('bugs');
-for(let i=0;i<19;i++){
+const insectCount = window.matchMedia('(max-width: 760px)').matches ? 12 : 19;
+for(let i=0;i<insectCount;i++){
  const bug=document.createElement('div');bug.className='bug';
  const size=18+Math.round(Math.random()*27);
  bug.style.setProperty('--size',size+'px');
@@ -235,23 +307,54 @@ window.addEventListener('pointerleave',()=>{
  document.querySelectorAll('.bug svg').forEach(svg=>svg.style.transform='translate(0,0) rotate(0deg)');
 });
 
-// Upbeat original browser-generated instrumental. It starts only after a visitor taps Play.
+// Energetic original browser-generated instrumental: bright melody, pulsing bass and light percussion.
 let ctx=null,loop=null,playing=false,step=0;
-const melody=[392,493.88,587.33,493.88,440,523.25,659.25,523.25,392,493.88,587.33,783.99,659.25,587.33,493.88,440];
-function note(freq,time,duration,volume,type='triangle'){
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99,
+              659.25,783.99,987.77,880,698.46,783.99,1046.5,880];
+const chords=[
+ [261.63,329.63,392.00],[293.66,369.99,440.00],
+ [220.00,277.18,329.63],[246.94,311.13,369.99]
+];
+function tone(freq,time,duration,volume,type='triangle',attack=.012){
  const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
- osc.type=type;osc.frequency.setValueAtTime(freq,time);filter.type='lowpass';filter.frequency.value=1800;
- gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(volume,time+.025);
+ osc.type=type;osc.frequency.setValueAtTime(freq,time);
+ filter.type='lowpass';filter.frequency.value=type==='sawtooth'?1250:2400;
+ gain.gain.setValueAtTime(.0001,time);
+ gain.gain.exponentialRampToValueAtTime(volume,time+attack);
  gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
- osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(time);osc.stop(time+duration+.02);
+ osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+ osc.start(time);osc.stop(time+duration+.025);
+}
+function kick(time){
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.type='sine';osc.frequency.setValueAtTime(115,time);
+ osc.frequency.exponentialRampToValueAtTime(48,time+.13);
+ gain.gain.setValueAtTime(.18,time);gain.gain.exponentialRampToValueAtTime(.0001,time+.16);
+ osc.connect(gain);gain.connect(ctx.destination);osc.start(time);osc.stop(time+.17);
+}
+function tick(time,volume=.025){
+ const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.045),ctx.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
+ const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+ noise.buffer=buffer;filter.type='highpass';filter.frequency.value=6500;
+ gain.gain.setValueAtTime(volume,time);gain.gain.exponentialRampToValueAtTime(.0001,time+.045);
+ noise.connect(filter);filter.connect(gain);gain.connect(ctx.destination);noise.start(time);
 }
 function playStep(){
  if(!playing)return;
- const t=ctx.currentTime, f=melody[step%melody.length];
- note(f,t,.34,.035,'triangle');
- if(step%2===0)note(f/2,t,.48,.025,'sine');
- // soft off-beat pluck gives the loop a light, cheerful bounce
- if(step%4===2)note(f*1.5,t+.12,.22,.012,'sine');
+ const t=ctx.currentTime, i=step%16, bar=Math.floor(step/16)%4;
+ // Bright, bouncy lead melody and a warm bass note.
+ tone(melody[i],t,.22,.045,'triangle');
+ if(i%2===0)tone(chords[bar][0]/2,t,.25,.055,'sawtooth');
+ // Chord accents on the start of each four-beat phrase.
+ if(i%4===0){
+  chords[bar].forEach((f,j)=>tone(f,t,.34,j===0?.025:.014,'sine',.02));
+  kick(t);
+ }
+ // Light off-beat percussion creates a lively, celebratory pulse.
+ if(i%2===1)tick(t,.018);
+ if(i%4===2)tone(melody[(i+4)%16]*2,t,.09,.009,'sine');
  step++;
 }
 async function startMusic(){
@@ -261,18 +364,15 @@ async function startMusic(){
   ctx=ctx||new AudioContext();
   if(ctx.state==='suspended')await ctx.resume();
   if(playing)return true;
-  playing=true;playStep();loop=setInterval(playStep,310);
-  document.getElementById('musicToggle').innerHTML='<em>♫</em> Pause music';
+  playing=true;playStep();loop=setInterval(playStep,210);
+  document.getElementById('musicToggle').innerHTML='<em>♫</em> Pause celebration music';
   document.getElementById('musicToggle').setAttribute('aria-pressed','true');
   return true;
- }catch(error){
-  // Autoplay may be blocked until the visitor interacts with the page.
-  return false;
- }
+ }catch(error){return false;}
 }
 function stopMusic(){
  playing=false;if(loop)clearInterval(loop);loop=null;
- document.getElementById('musicToggle').innerHTML='<em>♫</em> Play music';
+ document.getElementById('musicToggle').innerHTML='<em>♫</em> Play celebration music';
  document.getElementById('musicToggle').setAttribute('aria-pressed','false');
 }
 document.getElementById('musicToggle').addEventListener('click',()=>playing?stopMusic():startMusic());
