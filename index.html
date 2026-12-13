@@ -386,6 +386,21 @@ window.addEventListener('pointerleave',()=>{
 const backgroundTrack = document.getElementById('backgroundTrack');
 let playing=false;
 let musicStartPositionSet=false;
+let fadeTimer=null;
+const musicTargetVolume=0.42;
+function fadeMusicIn(){
+ if(fadeTimer) clearInterval(fadeTimer);
+ backgroundTrack.volume=0;
+ const fadeDuration=5000; // gentle five-second fade-in
+ const steps=50;
+ const volumeStep=musicTargetVolume/steps;
+ let step=0;
+ fadeTimer=setInterval(()=>{
+  step++;
+  backgroundTrack.volume=Math.min(musicTargetVolume, volumeStep*step);
+  if(step>=steps){clearInterval(fadeTimer);fadeTimer=null;}
+ },fadeDuration/steps);
+}
 async function startMusic(){
  try{
   // Start at 00:10 the first time; later Play/Pause toggles resume normally.
@@ -393,7 +408,9 @@ async function startMusic(){
    backgroundTrack.currentTime=10;
    musicStartPositionSet=true;
   }
+  backgroundTrack.volume=0;
   await backgroundTrack.play();
+  fadeMusicIn();
   playing=true;
   document.getElementById('musicToggle').innerHTML='<em>♫</em> Pause music';
   document.getElementById('musicToggle').setAttribute('aria-pressed','true');
@@ -406,6 +423,7 @@ async function startMusic(){
  }
 }
 function stopMusic(){
+ if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null;}
  backgroundTrack.pause();
  playing=false;
  document.getElementById('musicToggle').innerHTML='<em>♫</em> Play music';
