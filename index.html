@@ -403,19 +403,34 @@ function fadeMusicIn(){
 }
 async function startMusic(){
  try{
-  // Start at 00:33 the first time; later Play/Pause toggles resume normally.
+  backgroundTrack.volume=0;
+  // Call play() immediately inside the visitor's tap/click so mobile browsers
+  // can recognise the user gesture. Seeking before metadata loads can throw.
+  const playRequest=backgroundTrack.play();
   if(!musicStartPositionSet){
+   if(backgroundTrack.readyState < HTMLMediaElement.HAVE_METADATA){
+    await new Promise((resolve,reject)=>{
+     const onReady=()=>{cleanup();resolve();};
+     const onError=()=>{cleanup();reject(new Error('Music file could not be loaded.'));};
+     const cleanup=()=>{
+      backgroundTrack.removeEventListener('loadedmetadata',onReady);
+      backgroundTrack.removeEventListener('error',onError);
+     };
+     backgroundTrack.addEventListener('loadedmetadata',onReady,{once:true});
+     backgroundTrack.addEventListener('error',onError,{once:true});
+    });
+   }
    backgroundTrack.currentTime=33;
    musicStartPositionSet=true;
   }
-  backgroundTrack.volume=0;
-  await backgroundTrack.play();
+  await playRequest;
   fadeMusicIn();
   playing=true;
   document.getElementById('musicToggle').innerHTML='<em>♫</em> Pause music';
   document.getElementById('musicToggle').setAttribute('aria-pressed','true');
   return true;
  }catch(error){
+  console.warn('Music playback could not start:',error);
   playing=false;
   document.getElementById('musicToggle').innerHTML='<em>♫</em> Play music';
   document.getElementById('musicToggle').setAttribute('aria-pressed','false');
