@@ -169,6 +169,19 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
   .intro-side { padding: 20px; }
 }
 
+/* Name-entry gate: the invitation is the only visible experience until submission. */
+body:not(.unlocked){height:100svh;overflow:hidden}
+body:not(.unlocked) main>.section,
+body:not(.unlocked) main>.welcome-strip,
+body:not(.unlocked) footer,
+body:not(.unlocked) .metamorphosis,
+body:not(.unlocked) .bugs,
+body:not(.unlocked) .music{display:none!important}
+body.unlocked{overflow-x:hidden;overflow-y:auto}
+body.unlocked main>.section,
+body.unlocked main>.welcome-strip,
+body.unlocked footer{animation:unfold .75s ease both}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -273,7 +286,16 @@ document.getElementById('nameForm').addEventListener('submit',e=>{
  document.getElementById('displayName').textContent='Dear '+name+',';
  const card=document.getElementById('invitation');
  card.classList.remove('show');void card.offsetWidth;card.classList.add('show');
- card.scrollIntoView({behavior:'smooth',block:'center'});sparkles(window.innerWidth/2,window.innerHeight/2);
+ // Unlock the full website only after a valid name is submitted.
+ document.body.classList.add('unlocked');
+ // This submit is a direct visitor gesture, so it is the best opportunity
+ // for mobile browsers to permit audio playback.
+ startMusic();
+ requestAnimationFrame(()=>{
+  card.scrollIntoView({behavior:'smooth',block:'center'});
+  updateMetamorphosis();
+ });
+ sparkles(window.innerWidth/2,window.innerHeight/2);
 });
 
 // Intersection-based reveal effects for sections and cards as they enter the viewport.
@@ -363,8 +385,14 @@ window.addEventListener('pointerleave',()=>{
 // Play the user's supplied music track.
 const backgroundTrack = document.getElementById('backgroundTrack');
 let playing=false;
+let musicStartPositionSet=false;
 async function startMusic(){
  try{
+  // Start at 00:10 the first time; later Play/Pause toggles resume normally.
+  if(!musicStartPositionSet){
+   backgroundTrack.currentTime=10;
+   musicStartPositionSet=true;
+  }
   await backgroundTrack.play();
   playing=true;
   document.getElementById('musicToggle').innerHTML='<em>♫</em> Pause music';
@@ -385,21 +413,8 @@ function stopMusic(){
 }
 document.getElementById('musicToggle').addEventListener('click',()=>playing?stopMusic():startMusic());
 
-// Try to begin as soon as the page opens. If the browser blocks autoplay,
-// start automatically on the visitor's first tap, click, or key press.
-startMusic().then(started=>{
- if(started)return;
- const unlock=()=>{
-  startMusic();
-  window.removeEventListener('pointerdown',unlock);
-  window.removeEventListener('keydown',unlock);
- };
- window.addEventListener('pointerdown',e=>{
-  if(e.target.closest('#musicToggle'))return;
-  unlock();
- },{once:true});
- window.addEventListener('keydown',unlock,{once:true});
-});
+// Mobile browsers commonly block audible autoplay. Music is therefore
+// requested from the name-submit gesture; the visible music button is the fallback.
 </script>
 </body>
 </html>
