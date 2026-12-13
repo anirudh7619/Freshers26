@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9e5d5">
+<title>Freshers 2026 | Entomological Society of Pantnagar</title>
+<style>
+:root{
+ --paper:#f3f0e5;--paper2:#e9e6d8;--ink:#29392c;--green:#667a4e;--green2:#87966d;
+ --deep:#344b37;--gold:#ad8950;--rust:#a56e4c;--line:#c9c5ad;--white:#fffdf5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1100px,calc(100% - 36px));margin:auto}
+.stripe-panel{background:repeating-linear-gradient(90deg,#78875d 0 13px,#f2eedf 13px 27px);padding:clamp(18px,4vw,42px);position:relative}
+.paper-card{background:rgba(250,248,239,.97);box-shadow:0 12px 32px #29392c18;border:1px solid #d8d2bd}
+.topline{padding:20px 0;text-align:center;font:10px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#64734e}
+.topline span{display:inline-block;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 18px}
+.hero{padding:28px 0 76px}
+.hero-grid{display:grid;grid-template-columns: .9fr 1.1fr;min-height:590px;align-items:stretch}
+.photo-side{position:relative;display:flex;align-items:center;justify-content:center;min-height:500px}
+.poster-photo{width:min(76%,330px);aspect-ratio:3/4;background:linear-gradient(145deg,#d6d1bd,#a8b093);border:10px solid var(--white);box-shadow:0 14px 25px #26372942;transform:rotate(-4deg);position:relative;overflow:hidden}
+.poster-photo:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,#f8f3df88,transparent 55%),linear-gradient(145deg,#a4ad8a,#d8d2b7 55%,#879675)}
+.poster-photo:after{content:"";position:absolute;inset:12px;border:1px solid #fff9}
+.poster-art{position:absolute;inset:0;display:grid;place-items:center;color:#f8f2df;text-shadow:0 2px 8px #344b3780}
+.poster-art svg{width:68%;height:68%;filter:drop-shadow(0 5px 5px #29392c44)}
+.photo-caption{position:absolute;bottom:23px;left:0;right:0;text-align:center;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff9}
+.photo-label{position:absolute;bottom:9%;left:8%;background:#f8f4e8;padding:9px 13px;transform:rotate(-7deg);box-shadow:0 5px 12px #0002;font-style:italic;color:#536449;font-size:14px}
+.intro-side{padding:clamp(28px,5vw,65px);display:flex;flex-direction:column;justify-content:center}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--green);text-align:center}
+h1{font-size:clamp(43px,7vw,76px);font-weight:normal;line-height:.95;text-align:center;margin:18px 0 12px;color:#354b36}
+h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(--rust);margin-bottom:17px}
+.flourish{text-align:center;color:var(--gold);font-size:27px;letter-spacing:.2em;margin:8px 0 17px}
+.lede{text-align:center;max-width:470px;margin:0 auto 25px;color:#68705c;line-height:1.8;font-size:15px}
+.name-form{display:flex;gap:9px;max-width:470px;width:100%;margin:0 auto;flex-wrap:wrap}
+.name-form input{flex:1;min-width:180px;background:#fffdf6;border:1px solid #b9b99e;padding:15px 14px;color:#344b37;outline:none}
+.name-form input:focus{border-color:var(--green);box-shadow:0 0 0 3px #87966d33}
+.btn{border:1px solid #65794f;background:#667a4e;color:#fffdf2;padding:14px 19px;font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;transition:transform .25s,background .25s,box-shadow .25s}
+.btn:hover{background:#405b40;transform:translateY(-3px);box-shadow:0 8px 18px #344b3733}
+.hint{text-align:center;font:10px Arial,sans-serif;letter-spacing:.08em;color:#8a8c78;margin-top:13px}
+.invitation{display:none;margin:26px auto 0;padding:24px 20px;max-width:490px;text-align:center;border:1px solid #c8b98e;background:#fffdf4}
+.invitation.show{display:block;animation:unfold .8s cubic-bezier(.2,.8,.2,1) both}
+.invitation .dear{font-size:27px;color:#65794f;font-style:italic}
+.invitation p{line-height:1.75;color:#626c59}
+.invitation h2{font-weight:normal;font-size:clamp(25px,4vw,36px);color:#344b37;margin:10px 0}
+.welcome{font-size:21px;font-style:italic;color:#a27642}
+.section{padding:75px 0;position:relative}
+.section-head{text-align:center;margin-bottom:34px}
+.section-head .kicker{margin-bottom:12px}
+.section-head h2{font-size:clamp(31px,5vw,48px);font-weight:normal;margin:0;color:#40583e}
+.section-head p{color:#7a806a;font-style:italic;line-height:1.7}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.detail{background:#faf8ef;border:1px solid #d6d1bc;padding:27px 18px;text-align:center;box-shadow:0 8px 20px #344b370b;transition:transform .3s,box-shadow .3s}
+.detail:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:0 15px 26px #344b3720}
+.detail .icon{font-size:28px;color:#8c8155;margin-bottom:12px}
+.detail label{display:block;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7952;margin-bottom:10px}
+.detail strong{font-size:17px;font-weight:normal;line-height:1.55}
+.dress-card{max-width:700px;margin:auto;padding:38px;text-align:center;background:#e5e7d8;border:1px solid #c8cbb3;position:relative}
+.dress-card:before,.dress-card:after{content:"✿";position:absolute;color:#84916a;font-size:30px;top:14px}
+.dress-card:before{left:18px}.dress-card:after{right:18px}
+.dress-card strong{font-size:30px;font-weight:normal;color:#536b48}
+.dress-card p{color:#6f7861;line-height:1.8}
+.welcome-strip{margin:0 auto;padding:45px 20px;text-align:center;background:repeating-linear-gradient(90deg,#78875d 0 12px,#f2eedf 12px 26px)}
+.welcome-strip .inner{max-width:700px;margin:auto;background:#f8f5e9;padding:30px 22px;border:1px solid #d4ceb7}
+.welcome-strip h2{font-size:clamp(26px,5vw,42px);font-weight:normal;color:#536b48;margin:8px}
+.welcome-strip p{font-style:italic;color:#7a806a}
+.footer{text-align:center;padding:40px 0 55px;color:#7a806a;font:10px/2 Arial,sans-serif;letter-spacing:.12em}
+.footer b{color:#566d4a;font-weight:normal}
+.music{position:fixed;z-index:20;right:17px;bottom:17px;border:1px solid #71815a;background:#f8f5e9;color:#43583d;padding:12px 15px;box-shadow:0 6px 18px #29392c20;font:10px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.music em{font-style:normal;color:#a17640;margin-right:6px}
+.bug{position:fixed;z-index:10;pointer-events:none;width:var(--size,30px);height:var(--size,30px);left:-10vw;top:var(--top,30%);opacity:0;color:var(--bug-color,#8c966d);animation:bugFly var(--duration,20s) linear infinite;animation-delay:var(--delay,0s);filter:drop-shadow(0 2px 2px #344b3718)}
+.bug svg{width:100%;height:100%;overflow:visible;transition:transform .22s ease-out}
+@keyframes bugFly{0%{transform:translateX(-5vw) translateY(0) rotate(-15deg);opacity:0}7%{opacity:.82}25%{transform:translateX(28vw) translateY(-35px) rotate(12deg)}50%{transform:translateX(57vw) translateY(28px) rotate(-10deg)}75%{transform:translateX(85vw) translateY(-25px) rotate(14deg);opacity:.75}96%{opacity:.5}100%{transform:translateX(115vw) translateY(12px) rotate(-8deg);opacity:0}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.stagger>*{transition-delay:var(--delay,0ms)}
+.spark{position:fixed;z-index:30;pointer-events:none;font-size:18px;color:#ad8950;animation:sparkle .8s ease-out forwards}
+@keyframes sparkle{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5)}}
+@keyframes unfold{from{opacity:0;transform:translateY(20px) scale(.96);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0 0 0 0)}}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.photo-side{min-height:360px}.poster-photo{width:62%;max-width:250px}.intro-side{padding:34px 22px}.details{grid-template-columns:1fr}.detail{padding:22px}.section{padding:55px 0}.name-form{display:grid}.name-form input,.name-form button{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bugs" aria-hidden="true" id="bugs"></div>
+<header class="topline"><span>✿ &nbsp; Entomological Society of Pantnagar &nbsp; ✿</span></header>
+
+<main>
+<section class="hero wrap">
+ <div class="hero-grid paper-card">
+  <div class="photo-side stripe-panel">
+   <div class="poster-photo">
+    <div class="poster-art">
+     <svg viewBox="0 0 240 300" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M120 142C75 72 26 83 34 142c6 43 47 47 86 17-45 40-25 93 0 68 25 25 45-28 0-68 39 30 80 26 86-17 8-59-41-70-86 0Z" opacity=".95"/>
+       <path d="M120 130v104M119 137c-18-26-29-33-43-42m45 42c18-26 29-33 43-42M119 163c-22-5-37-4-53 7m55-7c22-5 37-4 53 7" opacity=".9"/>
+       <path d="M117 127c-10-18-16-22-24-25m30 25c10-18 16-22 24-25"/>
+       <path d="M120 234c-19 21-27 31-32 49m32-49c19 21 27 31 32 49" opacity=".7"/>
+       <circle cx="120" cy="181" r="4" fill="currentColor"/>
+      </g>
+      <g fill="currentColor" opacity=".45"><circle cx="58" cy="132" r="4"/><circle cx="182" cy="132" r="4"/><circle cx="85" cy="205" r="3"/><circle cx="155" cy="205" r="3"/></g>
+     </svg>
+    </div>
+    <div class="photo-caption">A new chapter begins</div>
+   </div>
+   <div class="photo-label">Curiosity takes wing</div>
+  </div>
+  <div class="intro-side">
+   <div class="kicker">An invitation to a new beginning</div>
+   <h1><small>✦ THE ANNUAL WELCOME ✦</small>FRESHERS<br>2026</h1>
+   <div class="flourish">❧ ❦ ❧</div>
+   <p class="lede">New faces, new stories, and a family waiting to welcome you. Enter your name to reveal a little invitation made just for you.</p>
+   <form class="name-form" id="nameForm"><input id="guestName" type="text" maxlength="60" placeholder="Enter your full name" autocomplete="name" required aria-label="Your name"><button class="btn" type="submit">Unveil my invitation ↗</button></form>
+   <div class="hint">A little welcome, addressed just to you.</div>
+   <div class="invitation" id="invitation" aria-live="polite">
+    <div class="flourish">✧ ✿ ✧</div><div class="kicker">A personal invitation for</div>
+    <div class="dear" id="displayName">Dear Guest,</div>
+    <p>You are cordially invited to</p><h2>FRESHERS PARTY 2026</h2>
+    <p>hosted by the <b>Entomological Society of Pantnagar</b></p>
+    <div class="welcome">We welcome you to our family.</div>
+    <p>Come, be a part of something wonderful. We can't wait to meet you!</p>
+    <button class="btn" type="button" data-scroll="#event-details">Explore event details ↓</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section wrap" id="event-details">
+ <div class="section-head reveal"><div class="kicker">Save the date</div><h2>The Gathering</h2><p>All the little details you need to join us.</p></div>
+ <div class="details stagger">
+  <article class="detail reveal" style="--delay:0ms"><div class="icon">✿</div><label>Date</label><strong>Thursday<br>16 December 2027</strong></article>
+  <article class="detail reveal" style="--delay:120ms"><div class="icon">◷</div><label>Time</label><strong>6:00 PM</strong></article>
+  <article class="detail reveal" style="--delay:240ms"><div class="icon">⌖</div><label>Venue</label><strong>B. B. Singh Auditorium<br>College of Agriculture, GBPUAT</strong></article>
+ </div>
+</section>
+
+<section class="section wrap">
+ <div class="section-head reveal"><div class="kicker">Dress to express</div><h2>The Dress Code</h2><p>A little tradition, a lot of personality.</p></div>
+ <div class="dress-card reveal"><div class="flourish">❧</div><strong>Ethnic</strong><p>Celebrate the occasion in your favourite ethnic attire.</p></div>
+</section>
+
+<section class="welcome-strip reveal"><div class="inner"><div class="kicker">A family of curious minds</div><h2>We welcome you to our family.</h2><p>Where curiosity takes wing and friendships take root.</p><div class="flourish">✿ ❦ ✿</div></div></section>
+</main>
+<footer class="footer"><div class="flourish">❦</div><b>ENTOMOLOGICAL SOCIETY OF PANTNAGAR</b><br>FRESHERS 2026 · A NEW CHAPTER BEGINS</footer>
+
+<button class="music" id="musicToggle" type="button" aria-pressed="false"><em>♫</em> Play music</button>
+
+<script>
+function titleCaseName(value){
+ return value.trim().toLocaleLowerCase('en').replace(/(^|[\s'-])(\p{L})/gu,(m,sep,ch)=>sep+ch.toLocaleUpperCase('en'));
+}
+document.getElementById('nameForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=titleCaseName(document.getElementById('guestName').value);
+ if(!name)return;
+ document.getElementById('displayName').textContent='Dear '+name+',';
+ const card=document.getElementById('invitation');
+ card.classList.remove('show');void card.offsetWidth;card.classList.add('show');
+ card.scrollIntoView({behavior:'smooth',block:'center'});sparkles(window.innerWidth/2,window.innerHeight/2);
+});
+
+// Intersection-based reveal effects for sections and cards as they enter the viewport.
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});
+},{threshold:.13});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Click sparkle and smooth in-page navigation.
+function sparkles(x,y){
+ const glyphs=['✦','✧','✿','·'];
+ for(let i=0;i<9;i++){
+  const s=document.createElement('span');s.className='spark';s.textContent=glyphs[i%glyphs.length];
+  s.style.left=x+'px';s.style.top=y+'px';
+  s.style.setProperty('--dx',(Math.random()*130-65)+'px');s.style.setProperty('--dy',(Math.random()*-110-15)+'px');
+  document.body.appendChild(s);setTimeout(()=>s.remove(),850);
+ }
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button');
+ if(btn){sparkles(e.clientX,e.clientY)}
+ const target=e.target.closest('[data-scroll]');
+ if(target){document.querySelector(target.dataset.scroll)?.scrollIntoView({behavior:'smooth'})}
+});
+
+// Add a varied procession of hand-drawn insects: butterflies, bees, beetles, dragonflies and moths.
+const svgArts=[
+ '<path d="M31 30C13 2 1 15 9 32c5 10 14 9 22 2C14 48 20 61 31 39M33 30C51 2 63 15 55 32c-5 10-14 9-22 2 17 16 11 29 0 5M32 24v20M30 24l-7-11m11 11 7-11"/>',
+ '<ellipse cx="32" cy="34" rx="5" ry="13"/><circle cx="32" cy="17" r="5"/><path d="M27 31 12 21m25 10 15-10M27 38 12 48m25-10 15 10M29 23l-7-10m13 10 7-10"/>',
+ '<ellipse cx="32" cy="35" rx="13" ry="17"/><path d="M22 22 15 12m27 10 7-10M19 31 8 27m37 4 11-4M20 43 10 51m34-8 10 8M27 20l5-6 5 6"/>',
+ '<path d="M32 14v38M32 25C12 8 5 23 17 34c5 4 10 2 15-2M32 25C52 8 59 23 47 34c-5 4-10 2-15-2M32 37 18 50m14-13 14 13M32 14l-8-8m8 8 8-8"/>'
+];
+const colors=['#8a956a','#b18b56','#71865d','#a77a58','#687b68'];
+const bugHost=document.getElementById('bugs');
+for(let i=0;i<19;i++){
+ const bug=document.createElement('div');bug.className='bug';
+ const size=18+Math.round(Math.random()*27);
+ bug.style.setProperty('--size',size+'px');
+ bug.style.setProperty('--top',(5+Math.random()*88)+'%');
+ bug.style.setProperty('--duration',(17+Math.random()*21)+'s');
+ bug.style.setProperty('--delay',(-Math.random()*32)+'s');
+ bug.style.setProperty('--bug-color',colors[i%colors.length]);
+ bug.innerHTML='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+svgArts[i%svgArts.length]+'</svg>';
+ bugHost.appendChild(bug);
+}
+
+// Insects flutter away from the pointer/finger, then drift back into their paths.
+let lastPointerMove=0;
+function reactToPointer(x,y){
+ const now=performance.now();
+ if(now-lastPointerMove<28)return;
+ lastPointerMove=now;
+ document.querySelectorAll('.bug').forEach((bug,index)=>{
+  const r=bug.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  const dx=cx-x, dy=cy-y, distance=Math.hypot(dx,dy);
+  const svg=bug.querySelector('svg');
+  if(distance<190){
+   const force=(190-distance)/190;
+   const push=22+force*34;
+   const angle=Math.atan2(dy,dx);
+   svg.style.transform=`translate(${Math.cos(angle)*push}px,${Math.sin(angle)*push}px) rotate(${(index%2?1:-1)*force*24}deg)`;
+  }else{
+   svg.style.transform='translate(0,0) rotate(0deg)';
+  }
+ });
+}
+window.addEventListener('pointermove',e=>reactToPointer(e.clientX,e.clientY),{passive:true});
+window.addEventListener('pointerleave',()=>{
+ document.querySelectorAll('.bug svg').forEach(svg=>svg.style.transform='translate(0,0) rotate(0deg)');
+});
+
+// Upbeat original browser-generated instrumental. It starts only after a visitor taps Play.
+let ctx=null,loop=null,playing=false,step=0;
+const melody=[392,493.88,587.33,493.88,440,523.25,659.25,523.25,392,493.88,587.33,783.99,659.25,587.33,493.88,440];
+function note(freq,time,duration,volume,type='triangle'){
+ const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+ osc.type=type;osc.frequency.setValueAtTime(freq,time);filter.type='lowpass';filter.frequency.value=1800;
+ gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(volume,time+.025);
+ gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
+ osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(time);osc.stop(time+duration+.02);
+}
+function playStep(){
+ if(!playing)return;
+ const t=ctx.currentTime, f=melody[step%melody.length];
+ note(f,t,.34,.035,'triangle');
+ if(step%2===0)note(f/2,t,.48,.025,'sine');
+ // soft off-beat pluck gives the loop a light, cheerful bounce
+ if(step%4===2)note(f*1.5,t+.12,.22,.012,'sine');
+ step++;
+}
+async function startMusic(){
+ const AudioContext=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContext)return false;
+ try{
+  ctx=ctx||new AudioContext();
+  if(ctx.state==='suspended')await ctx.resume();
+  if(playing)return true;
+  playing=true;playStep();loop=setInterval(playStep,310);
+  document.getElementById('musicToggle').innerHTML='<em>♫</em> Pause music';
+  document.getElementById('musicToggle').setAttribute('aria-pressed','true');
+  return true;
+ }catch(error){
+  // Autoplay may be blocked until the visitor interacts with the page.
+  return false;
+ }
+}
+function stopMusic(){
+ playing=false;if(loop)clearInterval(loop);loop=null;
+ document.getElementById('musicToggle').innerHTML='<em>♫</em> Play music';
+ document.getElementById('musicToggle').setAttribute('aria-pressed','false');
+}
+document.getElementById('musicToggle').addEventListener('click',()=>playing?stopMusic():startMusic());
+
+// Try to begin as soon as the page opens. If the browser blocks autoplay,
+// start automatically on the visitor's first tap, click, or key press.
+startMusic().then(started=>{
+ if(started)return;
+ const unlock=()=>{
+  startMusic();
+  window.removeEventListener('pointerdown',unlock);
+  window.removeEventListener('keydown',unlock);
+ };
+ window.addEventListener('pointerdown',e=>{
+  if(e.target.closest('#musicToggle'))return;
+  unlock();
+ },{once:true});
+ window.addEventListener('keydown',unlock,{once:true});
+});
+</script>
+</body>
+</html>
