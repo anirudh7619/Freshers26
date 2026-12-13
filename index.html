@@ -169,8 +169,35 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
   .intro-side { padding: 20px; }
 }
 
+/* Keep the name-entry action comfortably visible on short mobile screens. */
+@media (max-width: 760px) {
+  body:not(.unlocked) .topline { padding: 7px 0; }
+  body:not(.unlocked) .hero { padding: 5px 0 10px; }
+  body:not(.unlocked) .hero-grid { min-height: 0; }
+  body:not(.unlocked) .photo-side { min-height: 142px; padding: 6px 10px; }
+  body:not(.unlocked) .poster-photo { width: min(38%, 142px); aspect-ratio: 1 / 1; border-width: 6px; }
+  body:not(.unlocked) .photo-caption { bottom: 8px; font-size: 8px; }
+  body:not(.unlocked) .photo-label { bottom: 3px; font-size: 10px; padding: 5px 8px; }
+  body:not(.unlocked) .intro-side { padding: 9px 17px 12px; }
+  body:not(.unlocked) h1 { font-size: clamp(36px, 10vw, 49px); margin: 7px 0 5px; line-height: .94; }
+  body:not(.unlocked) h1 small { font-size: 8px; margin-bottom: 7px; letter-spacing: .12em; }
+  body:not(.unlocked) .title-sub { font-size: 10px; margin-top: 7px; line-height: 1.4; }
+  body:not(.unlocked) .flourish { font-size: 19px; margin: 3px 0 7px; }
+  body:not(.unlocked) .lede { font-size: 12px; line-height: 1.45; margin: 0 auto 10px; }
+  body:not(.unlocked) .name-form { gap: 8px; }
+  body:not(.unlocked) .name-form input { min-height: 44px; padding: 10px 12px; }
+  body:not(.unlocked) .name-form .btn { min-height: 44px; padding: 11px 13px; }
+  body:not(.unlocked) .hint { margin-top: 7px; font-size: 9px; }
+}
+@media (max-width: 390px) {
+  body:not(.unlocked) .photo-side { min-height: 118px; }
+  body:not(.unlocked) .intro-side { padding: 6px 13px 9px; }
+  body:not(.unlocked) .lede { font-size: 11px; margin-bottom: 7px; }
+  body:not(.unlocked) .flourish { margin: 2px 0 5px; }
+}
+
 /* Name-entry gate: the invitation is the only visible experience until submission. */
-body:not(.unlocked){height:100svh;overflow:hidden}
+body:not(.unlocked){min-height:100svh;overflow-x:hidden;overflow-y:auto}
 body:not(.unlocked) main>.section,
 body:not(.unlocked) main>.welcome-strip,
 body:not(.unlocked) footer,
